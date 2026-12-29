@@ -1,0 +1,50 @@
+{ configs, pkgs, ... }:
+
+{
+	imports =
+		[
+			./hardware-configuration.nix
+		];
+
+	users.users.ryan = {
+		isNormalUser = true;
+		description = "ryan";
+		extraGroups = ["networkmanager" "wheel"];
+		openssh.authorizedKeys.keys = [
+			"b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+QyNTUxOQAAACCL7HQRBsvvMmAghf+V6+huK9I7L3QThSaWW03zmskIiAAAAJCbztS0m87U
+tAAAAAtzc2gtZWQyNTUxOQAAACCL7HQRBsvvMmAghf+V6+huK9I7L3QThSaWW03zmskIiA
+AAAED7ZdKCsBh+ADIJ0e1kNqY0qikwXimM0fBgBSVBCBake4vsdBEGy+8yYCCF/5Xr6G4r
+0jsvdBOFJpZbTfOayQiIAAAACnJvb3RAbml4b3MBAgM="
+		];
+		packages = with pkgs; [
+			firefox
+		];
+	};
+
+	services.openssh = {
+		enable = true;
+		settings = {
+			X11Forwarding = true;
+			PermitRootLogin = "no";
+			PasswordAuthentication = false;
+		};
+		openFirewall = true;
+	};
+
+	programs.niri.enable = true;
+
+	nix.optimise.automatic = true;
+	nix.optimise.dates = [ "03:45" ];
+
+	boot.loader.systemd-boot.enable = true;
+	boot.loader.efi.canTouchEfiVariables = true;
+	
+	networking.hostName = "nixos";
+	networking.networkmanager.enable = true;
+
+	system.stateVersion = "26.05";
+
+	boot.loader.grub.enable = true;
+	boot.loader.grub.device = "/dev/vda";
+}
