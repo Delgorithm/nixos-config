@@ -1,11 +1,11 @@
 { ... }:
 
 {
-	imports = [
-		./programs
-		./shell
-		# ./wallpaper
-	];
+  imports = [
+    ./programs
+    ./shell
+    # ./wallpaper
+  ];
 
-	home.stateVersion = "26.05";
+  home.stateVersion = "26.05";
 }
