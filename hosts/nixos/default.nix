@@ -8,7 +8,10 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-    ];
+      ./fonts.nix
+      ./mullvad.nix
+      ./niri.nix
+   ];
 
   # Add user 'delgo'
   users.users.delgo = {
@@ -24,9 +27,12 @@
     vim
     wget
   ];
+
   environment.variables.EDITOR = "vim";
 
-  # Use the systemd-boot EFI boot loader.
+  hardware.graphics.enable = true;
+
+    # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
