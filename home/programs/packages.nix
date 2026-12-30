@@ -1,61 +1,63 @@
 { pkgs, ... }:
 
 {
-	home.packages = with pkgs; [
-		# system info
-		fastfetch
+  home.packages = with pkgs; [
+    # system info
+    fastfetch
 
-		# files and archives
-		nnn
-		zip
-		xz
-		unzip
-		p7zip
-		zstd
-		file
-		which
-		tree
-		
-		# search and text
-		ripgrep
-		jq
-		yq-go
-		eza
-		fzf
-		gnused
-		gnutar
-		gawk
-		glow
+    # files and archives
+    nnn
+    zip
+    xz
+    unzip
+    p7zip
+    zstd
+    file
+    which
+    tree
 
-		# network
-		mtr
-		iperf3
-		dnsutils
-		ldns
-		aria2
-		socat
-		nmap
-		ipcalc
+    # search and text
+    ripgrep
+    jq
+    yq-go
+    eza
+    fzf
+    gnused
+    gnutar
+    gawk
+    glow
 
-		# monitoring and debugging
-		btop
-		iotop
-		iftop
-		strace
-		ltrace
-		lsof
-		sysstat
+    # network
+    mtr
+    iperf3
+    dnsutils
+    ldns
+    aria2
+    socat
+    nmap
+    ipcalc
 
-		#hardware
-		lm_sensors
-		ethtool
-		pciutils
-		usbutils
-		
-		# other
-		gnupg
-		nix-output-monitor
-		hugo
-		cowsay
-	];
+    # monitoring and debugging
+    btop
+    iotop
+    iftop
+    strace
+    ltrace
+    lsof
+    sysstat
+
+    #hardware
+    lm_sensors
+    ethtool
+    pciutils
+    usbutils
+
+    # other
+    gnupg
+    nix-output-monitor
+    hugo
+    cowsay
+    nixd
+    nixfmt
+  ];
 }
