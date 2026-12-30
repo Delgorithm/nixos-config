@@ -32,8 +32,6 @@ AAAED7ZdKCsBh+ADIJ0e1kNqY0qikwXimM0fBgBSVBCBake4vsdBEGy+8yYCCF/5Xr6G4r
 		openFirewall = true;
 	};
 
-	programs.niri.enable = true;
-
 	nix.optimise.automatic = true;
 	nix.optimise.dates = [ "03:45" ];
 
