@@ -15,11 +15,14 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+    };
+
   };
 
   outputs =
     {
-      self,
       nixpkgs,
       home-manager,
       ...

@@ -2,26 +2,42 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./fonts.nix
-      ./mullvad.nix
-      ./niri.nix
-   ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./fonts.nix
+    ./mullvad.nix
+    ./niri.nix
+  ];
 
   # Add user 'delgo'
   users.users.delgo = {
     isNormalUser = true;
     description = "delgo";
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   environment.systemPackages = with pkgs; [
     git
     vim
@@ -30,9 +46,11 @@
 
   environment.variables.EDITOR = "vim";
 
+  nixpkgs.config.allowUnfree = true;
+
   hardware.graphics.enable = true;
 
-    # Use the systemd-boot EFI boot loader.
+  # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -40,6 +58,9 @@
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
+
+  # Configure bluetooth
+  hardware.bluetooth.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Amsterdam";
@@ -108,6 +129,8 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+  services.tuned.enable = true;
+  services.upower.enable = true;
 
   # services.openssh.authorizedKeysInHomedir = true;
 

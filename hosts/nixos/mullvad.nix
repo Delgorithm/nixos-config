@@ -1,4 +1,4 @@
-{ pkgs, services, ... }:
+{ pkgs, ... }:
 
 {
   services.mullvad-vpn = {
