@@ -10,5 +10,8 @@
     ./github.nix
     ./fuzzel.nix
     ./lazy-git.nix
+    ./noctalia.nix
+    ./obsidian.nix
+    ./opencode.nix
   ];
 }
