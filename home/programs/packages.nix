@@ -15,6 +15,7 @@
     file
     which
     tree
+    direnv
 
     # search and text
     ripgrep
@@ -59,5 +60,15 @@
     cowsay
     nixd
     nixfmt
+
+    # languages
+    nodejs_24
+    pnpm
+    elixir
+
+    # formatter
+    prettier
+    nixfmt
+
   ];
 }

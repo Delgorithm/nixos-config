@@ -3,12 +3,21 @@
 {
   home.packages = with pkgs; [
     neovim
+
+    # build plugins
     gcc
     gnumake
-    nodejs
     tree-sitter
+
+    # language servers
+    nixd
     lua51Packages.lua
     lua51Packages.luarocks
+    typescript-language-server
+    vscode-langservers-extracted
+    astro-language-server
+    tailwindcss-language-server
+    elixir-ls
   ];
 
   home.sessionVariables.EDITOR = "nvim";
